@@ -5,7 +5,7 @@ Bitcoin-style mining: own SHA-256, Merkle tree, Proof of Work, verification.
 > ⚠️ **WARNING: learning project only.** The code is simplified and has not been audited.
 > Never use it for real data or real money.
 
-**Author:** <your name> · **Branch:** `assignment-1` · **Language:** Python 3.8+
+**Author:** Dossymzhan Rashadinov · **Branch:** `assignment-1` · **Language:** Python 3.8+
 
 ## Hash algorithm
 SHA-256 (FIPS 180-4), written from scratch in `mysha256/sha256.py` (padding, rotations, 64 rounds).
