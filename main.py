@@ -6,7 +6,7 @@ from bc.block import mine_block
 from bc.merkle import merkle_proof, verify_proof
 from bc.verify import verify_chain
 
-AUTHOR = Dossymzhan Rashadinov
+AUTHOR = "Dossymzhan Rashadinov"
 
 
 def show_block(b):
@@ -35,10 +35,12 @@ def main():
         print("1. Add a record\n2. Show waiting records\n3. Mine\n4. Verify")
         print("5. Show blocks and block details\n6. Check a record with a Merkle proof\n0. Exit")
         choice = input("> ").strip()
+        data = storage.load(path)          # re-read the file AFTER the command is typed
 
         if choice == "1":
             rec = input("Record (e.g. Alice -> Bob: 10): ").strip()
             if rec:
+                data = storage.load(path)  # re-read again right before saving
                 data["pending"].append(rec)
                 storage.save(path, data)
                 print("Added.")
