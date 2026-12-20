@@ -6,7 +6,7 @@ from bc.block import mine_block
 from bc.merkle import merkle_proof, verify_proof
 from bc.verify import verify_chain
 
-AUTHOR = "Your Name"   # <-- put your name here
+AUTHOR = Dossymzhan Rashadinov
 
 
 def show_block(b):
