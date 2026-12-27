@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+wallet*.json
+chain*.json
+attack_*.json
+*.lock
+*.tmp
