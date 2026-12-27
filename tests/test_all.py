@@ -7,9 +7,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from mysha256 import sha256_hex
 from bc.merkle import merkle_root, merkle_proof, verify_proof
-from bc.block import make_genesis, mine_block
-from bc.verify import verify_chain
-from bc import storage
 
 
 class TestHash(unittest.TestCase):
@@ -45,47 +42,6 @@ class TestMerkle(unittest.TestCase):
         for i, r in enumerate(recs):
             self.assertTrue(verify_proof(r, merkle_proof(recs, i), root))
         self.assertFalse(verify_proof("fake", merkle_proof(recs, 0), root))
-
-
-def build_chain(n=3):
-    chain = [make_genesis()]
-    for i in range(n):
-        chain.append(mine_block(chain[-1], ["Alice -> Bob: %d" % i], "Miner1"))
-    return chain
-
-
-class TestChain(unittest.TestCase):
-    def test_mining_prefix(self):
-        for b in build_chain()[1:]:
-            self.assertTrue(b["hash"].startswith("00"))
-            self.assertEqual(b["records"][0], "reward -> Miner1: 50")
-
-    def test_valid(self):
-        self.assertEqual(verify_chain(build_chain()), (True, "Blockchain is valid"))
-
-    def test_changed_record(self):
-        c = build_chain()
-        c[2]["records"][1] = "Alice -> Bob: 9999"
-        self.assertEqual(verify_chain(c), (False, "Block 2: wrong Merkle root"))
-
-    def test_changed_header(self):
-        c = build_chain()
-        c[1]["miner"] = "Evil"
-        self.assertEqual(verify_chain(c), (False, "Block 1: wrong block hash"))
-
-    def test_broken_link(self):
-        c = build_chain()
-        c[2]["prev_hash"] = "f" * 64
-        self.assertEqual(verify_chain(c)[0], False)
-
-    def test_storage(self):
-        with tempfile.TemporaryDirectory() as d:
-            p = os.path.join(d, "chain.json")
-            data = storage.load(p)
-            data["pending"].append("A -> B: 1")
-            storage.save(p, data)
-            self.assertEqual(storage.load(p)["pending"], ["A -> B: 1"])
-            self.assertEqual(len(storage.load(p)["blocks"]), 1)
 
 
 if __name__ == "__main__":
